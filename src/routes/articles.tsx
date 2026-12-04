@@ -6,6 +6,7 @@ import { ArticleDialog } from "#/components/ArticleDialog/index.tsx";
 import { DeleteButton } from "#/components/DeleteButton/index.tsx";
 import { Page } from "#/components/Page/index.tsx";
 import { ResponsiveTable } from "#/components/ResponsiveTable/index.tsx";
+import { formatDate } from "#/lib/format.ts";
 import { deleteArticle, listArticles, saveArticle } from "#/server/articles.ts";
 
 import styles from "./articles.module.css";
@@ -46,7 +47,9 @@ const ArticlesPage = () => {
           data={articles}
           columns={[
             {
-              accessor: (article) => <span className={styles.nowrap}>{article.date}</span>,
+              accessor: (article) => (
+                <span className={styles.nowrap}>{formatDate(article.date)}</span>
+              ),
               header: "公開日",
               key: "date",
             },

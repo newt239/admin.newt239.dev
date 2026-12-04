@@ -6,6 +6,7 @@ import { DeleteButton } from "#/components/DeleteButton/index.tsx";
 import { Page } from "#/components/Page/index.tsx";
 import { ResponsiveTable } from "#/components/ResponsiveTable/index.tsx";
 import { TimelineDialog } from "#/components/TimelineDialog/index.tsx";
+import { formatDate } from "#/lib/format.ts";
 import { deleteTimelineItem, listTimeline, saveTimelineItem } from "#/server/timeline.ts";
 
 import styles from "./timeline.module.css";
@@ -14,9 +15,9 @@ import type { TimelineInput, TimelineItem } from "#/lib/types.ts";
 
 const formatTerm = ({ start, end }: TimelineItem) => {
   if (end === null) {
-    return start;
+    return formatDate(start);
   }
-  return `${start} 〜 ${end === "present" ? "現在" : end}`;
+  return `${formatDate(start)} 〜 ${end === "present" ? "現在" : formatDate(end)}`;
 };
 
 const TimelinePage = () => {

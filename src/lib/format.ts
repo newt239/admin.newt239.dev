@@ -1,3 +1,6 @@
+// YYYY-MM-DD / YYYY-MM をスラッシュ区切りで表示する
+export const formatDate = (value: string) => value.replaceAll("-", "/");
+
 // D1 の CURRENT_TIMESTAMP はタイムゾーンなしの UTC で返る
 export const formatDateTime = (value: string) =>
   new Date(value.includes("T") ? value : `${value.replace(" ", "T")}Z`).toLocaleString("ja-JP", {
