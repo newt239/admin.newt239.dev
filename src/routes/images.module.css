@@ -32,3 +32,7 @@
   color: var(--color-text);
   word-break: break-all;
 }
+
+.usage {
+  margin-top: 0.25rem;
+}

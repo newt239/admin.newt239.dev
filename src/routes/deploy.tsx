@@ -51,9 +51,9 @@ const DeployPage = () => {
               setIsTriggering(true);
               try {
                 await triggerDeploy();
-                toast.success("newt239.dev のビルドを開始しました");
+                toast.success("newt239.dev のデプロイを開始しました");
               } catch (error) {
-                toast.danger("ビルドを開始できませんでした", {
+                toast.danger("デプロイを開始できませんでした", {
                   description: error instanceof Error ? error.message : String(error),
                 });
               } finally {
@@ -61,14 +61,14 @@ const DeployPage = () => {
               }
             }}
           >
-            newt239.dev をビルドする
+            デプロイする
           </Button>
         </div>
       }
     >
       <ResponsiveTable>
         <Table<DeployRun>
-          aria-label="最近のビルド"
+          aria-label="最近のデプロイ"
           data={runs}
           columns={[
             {
