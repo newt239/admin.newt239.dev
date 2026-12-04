@@ -52,3 +52,14 @@ export type DeployRun = {
   createdAt: string;
   url: string;
 };
+
+export type ArticleInput = {
+  title: string;
+  url: string;
+  date: string;
+  tags: string[];
+};
+
+export type Article = ArticleInput & {
+  id: number;
+};
