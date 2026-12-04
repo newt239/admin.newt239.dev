@@ -48,7 +48,11 @@ export const Route = createRootRoute({
   },
   component: AppLayout,
   head: () => ({
-    links: [{ href: appCss, rel: "stylesheet" }],
+    links: [
+      { href: appCss, rel: "stylesheet" },
+      { href: "/favicon.png", rel: "icon", type: "image/png" },
+      { href: "/apple-touch-icon.png", rel: "apple-touch-icon" },
+    ],
     meta: [
       // eslint-disable-next-line unicorn/text-encoding-identifier-case
       { charSet: "utf-8" },
