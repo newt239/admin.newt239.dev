@@ -1,0 +1,43 @@
+name: Codecheck
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codecheck:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: "package.json"
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Worker types
+        run: pnpm run cf-typegen
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Oxlint
+        run: pnpm run lint
+      - name: Oxfmt
+        run: pnpm run format
+      - name: Knip
+        run: pnpm run knip
+      - name: Build
+        run: pnpm run build
