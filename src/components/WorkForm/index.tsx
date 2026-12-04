@@ -1,8 +1,19 @@
 import { useState } from "react";
 
 import { Button, FormControl, Input, NumberField, Select, SelectItem, toast } from "@ginga-ui/core";
-import { ArrowDown, ArrowUp, Check, ChevronDown, Trash2 } from "lucide-react";
-import { Form, TextArea } from "react-aria-components";
+import {
+  IconArrowDown,
+  IconArrowUp,
+  IconCheck,
+  IconChevronDown,
+  IconDeviceFloppy,
+  IconPlus,
+  IconTrash,
+} from "@tabler/icons-react";
+import { Form } from "react-aria-components";
+
+import { DangerButton } from "#/components/DangerButton/index.tsx";
+import { MarkdownEditor } from "#/components/MarkdownEditor/index.tsx";
 
 import styles from "./WorkForm.module.css";
 
@@ -138,8 +149,8 @@ export const WorkForm = ({ initialValue, isNew, images, apiOrigin, onSubmit }: W
             <div className={styles.imageFields}>
               <Select
                 label="ファイル"
-                icon={<ChevronDown size={16} />}
-                checkIcon={<Check size={16} />}
+                icon={<IconChevronDown size={16} />}
+                checkIcon={<IconCheck size={16} />}
                 selectedKey={image.src || null}
                 onSelectionChange={(key) => updateImage(index, { src: String(key) })}
               >
@@ -165,7 +176,7 @@ export const WorkForm = ({ initialValue, isNew, images, apiOrigin, onSubmit }: W
                 disabled={index === 0}
                 onPress={() => update("images", moveItem(value.images, index, index - 1))}
               >
-                <ArrowUp size={16} />
+                <IconArrowUp size={16} />
               </Button>
               <Button
                 aria-label="下へ移動する"
@@ -174,9 +185,9 @@ export const WorkForm = ({ initialValue, isNew, images, apiOrigin, onSubmit }: W
                 disabled={index === value.images.length - 1}
                 onPress={() => update("images", moveItem(value.images, index, index + 1))}
               >
-                <ArrowDown size={16} />
+                <IconArrowDown size={16} />
               </Button>
-              <Button
+              <DangerButton
                 aria-label="削除する"
                 variant="ghost"
                 size="sm"
@@ -188,30 +199,30 @@ export const WorkForm = ({ initialValue, isNew, images, apiOrigin, onSubmit }: W
                   )
                 }
               >
-                <Trash2 size={16} />
-              </Button>
+                <IconTrash size={16} />
+              </DangerButton>
             </div>
           </div>
         ))}
         <Button
           variant="outline"
           size="sm"
+          startIcon={<IconPlus size={16} />}
           onPress={() => update("images", [...value.images, { alt: "", src: "" }])}
         >
           画像を追加する
         </Button>
       </fieldset>
 
-      <FormControl label="本文（Markdown）">
-        <TextArea
-          className={`ginga-input ${styles.body}`}
-          value={value.body}
-          onChange={(event) => update("body", event.target.value)}
-        />
-      </FormControl>
+      <MarkdownEditor
+        label="本文（Markdown）"
+        value={value.body}
+        apiOrigin={apiOrigin}
+        onChange={(body) => update("body", body)}
+      />
 
-      <div>
-        <Button type="submit" disabled={isSubmitting}>
+      <div className={styles.submit}>
+        <Button type="submit" disabled={isSubmitting} startIcon={<IconDeviceFloppy size={16} />}>
           {isNew ? "作成する" : "保存する"}
         </Button>
       </div>

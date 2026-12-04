@@ -5,7 +5,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -25,13 +25,22 @@
 
 .imageRow {
   display: grid;
-  grid-template-columns: 8rem 1fr auto;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: start;
+
+  @media (width < 40rem) {
+    grid-template-columns: 6rem minmax(0, 1fr);
+
+    & > :last-child {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+  }
 }
 
 .thumbnail {
-  width: 8rem;
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background-color: var(--color-surface);
@@ -40,7 +49,7 @@
 
 .imageFields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -49,9 +58,12 @@
   gap: 0.25rem;
 }
 
-.body {
-  min-height: 24rem;
-  font-family: var(--font-family-mono);
-  font-size: 0.875rem;
-  resize: vertical;
+.submit {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 0;
+  background-color: var(--color-background);
+  border-top: var(--border-width) solid var(--color-control-border);
 }

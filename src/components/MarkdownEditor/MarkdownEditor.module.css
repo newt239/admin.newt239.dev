@@ -1,0 +1,38 @@
+.editor {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.header {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.tab {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+/* ラベルはタブの横に出しているため、FormControl のラベルは視覚的に隠す */
+.field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.textarea {
+  min-height: 24rem;
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  resize: vertical;
+}
