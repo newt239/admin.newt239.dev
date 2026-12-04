@@ -1,12 +1,11 @@
-import { AlertDialog, AlertDialogTitle, Button, DialogTrigger, Modal, toast } from "@ginga-ui/core";
+import { toast } from "@ginga-ui/core";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 
+import { DeleteButton } from "#/components/DeleteButton/index.tsx";
 import { Page } from "#/components/Page/index.tsx";
 import { WorkForm } from "#/components/WorkForm/index.tsx";
 import { listImages } from "#/server/images.ts";
 import { deleteWork, getWork, updateWork } from "#/server/works.ts";
-
-import styles from "./$slug.module.css";
 
 const EditWorkPage = () => {
   const { work, images } = Route.useLoaderData();
@@ -19,34 +18,15 @@ const EditWorkPage = () => {
     <Page
       title={work.title}
       actions={
-        <DialogTrigger>
-          <Button variant="outline">削除する</Button>
-          <Modal>
-            <AlertDialog variant="danger">
-              {({ close }) => (
-                <>
-                  <AlertDialogTitle>作品を削除しますか？</AlertDialogTitle>
-                  <p>「{work.title}」を削除します。この操作は取り消せません。</p>
-                  <div className={styles.dialogActions}>
-                    <Button variant="outline" onPress={close}>
-                      キャンセルする
-                    </Button>
-                    <Button
-                      onPress={async () => {
-                        await deleteWork({ data: { slug } });
-                        toast.success("作品を削除しました");
-                        close();
-                        await navigate({ to: "/works" });
-                      }}
-                    >
-                      削除する
-                    </Button>
-                  </div>
-                </>
-              )}
-            </AlertDialog>
-          </Modal>
-        </DialogTrigger>
+        <DeleteButton
+          title="作品を削除しますか？"
+          target={work.title}
+          onConfirm={async () => {
+            await deleteWork({ data: { slug } });
+            toast.success("作品を削除しました");
+            await navigate({ to: "/works" });
+          }}
+        />
       }
     >
       <WorkForm

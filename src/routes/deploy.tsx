@@ -1,9 +1,11 @@
 import { useState } from "react";
 
 import { Anchor, Badge, Button, Table, toast } from "@ginga-ui/core";
+import { IconRefresh, IconRocket } from "@tabler/icons-react";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 
 import { Page } from "#/components/Page/index.tsx";
+import { ResponsiveTable } from "#/components/ResponsiveTable/index.tsx";
 import { formatDateTime } from "#/lib/format.ts";
 import { listDeployRuns, triggerDeploy } from "#/server/deploy.ts";
 
@@ -35,11 +37,16 @@ const DeployPage = () => {
       title="デプロイ"
       actions={
         <div className={styles.actions}>
-          <Button variant="outline" onPress={() => router.invalidate()}>
+          <Button
+            variant="outline"
+            startIcon={<IconRefresh size={16} />}
+            onPress={() => router.invalidate()}
+          >
             更新する
           </Button>
           <Button
             disabled={isTriggering}
+            startIcon={<IconRocket size={16} />}
             onPress={async () => {
               setIsTriggering(true);
               try {
@@ -59,31 +66,33 @@ const DeployPage = () => {
         </div>
       }
     >
-      <Table<DeployRun>
-        aria-label="最近のビルド"
-        data={runs}
-        columns={[
-          {
-            accessor: (run) => (
-              <Anchor href={run.url} target="_blank" rel="noreferrer">
-                {formatDateTime(run.createdAt)}
-              </Anchor>
-            ),
-            header: "開始日時",
-            isRowHeader: true,
-            key: "createdAt",
-          },
-          { accessor: "event", header: "トリガー", key: "event" },
-          {
-            accessor: (run) => {
-              const { label, variant } = runState(run);
-              return <Badge variant={variant}>{label}</Badge>;
+      <ResponsiveTable>
+        <Table<DeployRun>
+          aria-label="最近のビルド"
+          data={runs}
+          columns={[
+            {
+              accessor: (run) => (
+                <Anchor href={run.url} target="_blank" rel="noreferrer">
+                  {formatDateTime(run.createdAt)}
+                </Anchor>
+              ),
+              header: "開始日時",
+              isRowHeader: true,
+              key: "createdAt",
             },
-            header: "状態",
-            key: "state",
-          },
-        ]}
-      />
+            { accessor: "event", header: "トリガー", key: "event" },
+            {
+              accessor: (run) => {
+                const { label, variant } = runState(run);
+                return <Badge variant={variant}>{label}</Badge>;
+              },
+              header: "状態",
+              key: "state",
+            },
+          ]}
+        />
+      </ResponsiveTable>
     </Page>
   );
 };

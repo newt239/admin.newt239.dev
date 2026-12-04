@@ -1,13 +1,18 @@
 import { Outlet, useRouteContext } from "@tanstack/react-router";
 
-import { AppHeader } from "#/components/AppHeader/index.tsx";
+import { Sidebar } from "#/components/Sidebar/index.tsx";
+
+import styles from "./AppLayout.module.css";
 
 export const AppLayout = () => {
   const { user } = useRouteContext({ from: "__root__" });
+  if (!user) {
+    return <Outlet />;
+  }
   return (
-    <>
-      {user && <AppHeader user={user} />}
+    <div className={styles.layout}>
+      <Sidebar user={user} />
       <Outlet />
-    </>
+    </div>
   );
 };

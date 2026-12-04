@@ -1,0 +1,20 @@
+.danger {
+  --color-accent: var(--color-danger);
+  --color-accent-hover: color-mix(in oklab, var(--color-danger) 85%, var(--color-black));
+  --color-accent-subtle: var(--color-danger-light);
+  --color-accent-subtle-hover: color-mix(
+    in oklab,
+    var(--color-danger) 20%,
+    var(--color-background)
+  );
+  --color-on-accent: var(--color-white);
+  --color-focus: var(--color-danger);
+
+  &[data-variant="ghost"] {
+    color: var(--color-danger);
+
+    &[data-hovered] {
+      background-color: var(--color-danger-light);
+    }
+  }
+}

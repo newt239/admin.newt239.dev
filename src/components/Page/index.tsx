@@ -16,6 +16,6 @@ export const Page = ({ title, actions, children }: PageProps) => (
       </Heading>
       {actions}
     </div>
-    {children}
+    <div className={styles.content}>{children}</div>
   </main>
 );

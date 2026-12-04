@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Button, Dialog, DialogTitle, FormControl, Input, Switch, toast } from "@ginga-ui/core";
+import { IconDeviceFloppy, IconX } from "@tabler/icons-react";
 import { Form } from "react-aria-components";
 
 import styles from "./TimelineDialog.module.css";
@@ -86,10 +87,14 @@ export const TimelineDialog = ({ title, initialValue, onSubmit }: TimelineDialog
             />
           </FormControl>
           <div className={styles.actions}>
-            <Button variant="outline" onPress={close}>
+            <Button variant="outline" startIcon={<IconX size={16} />} onPress={close}>
               キャンセルする
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              startIcon={<IconDeviceFloppy size={16} />}
+            >
               保存する
             </Button>
           </div>

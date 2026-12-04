@@ -1,9 +1,11 @@
 import { useState } from "react";
 
-import { AlertDialog, AlertDialogTitle, Button, DialogTrigger, Modal, toast } from "@ginga-ui/core";
+import { Button, toast } from "@ginga-ui/core";
+import { IconUpload } from "@tabler/icons-react";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { FileTrigger } from "react-aria-components";
 
+import { DeleteButton } from "#/components/DeleteButton/index.tsx";
 import { Page } from "#/components/Page/index.tsx";
 import { formatBytes, formatDateTime } from "#/lib/format.ts";
 import { deleteImage, listImages, uploadImage } from "#/server/images.ts";
@@ -47,7 +49,9 @@ const ImagesPage = () => {
           acceptedFileTypes={["image/webp", "image/png", "image/jpeg", "image/avif", "image/gif"]}
           onSelect={upload}
         >
-          <Button disabled={isUploading}>アップロードする</Button>
+          <Button disabled={isUploading} startIcon={<IconUpload size={16} />}>
+            アップロードする
+          </Button>
         </FileTrigger>
       }
     >
@@ -66,43 +70,17 @@ const ImagesPage = () => {
                 {formatBytes(image.size)}・{formatDateTime(image.uploadedAt)}
               </span>
             </div>
-            <DialogTrigger>
-              <Button variant="ghost" size="sm">
-                削除する
-              </Button>
-              <Modal>
-                <AlertDialog variant="danger">
-                  {({ close }) => (
-                    <>
-                      <AlertDialogTitle>画像を削除しますか？</AlertDialogTitle>
-                      <p>{image.name} を削除します。この操作は取り消せません。</p>
-                      <div className={styles.dialogActions}>
-                        <Button variant="outline" onPress={close}>
-                          キャンセルする
-                        </Button>
-                        <Button
-                          onPress={async () => {
-                            try {
-                              await deleteImage({ data: { name: image.name } });
-                              toast.success("画像を削除しました");
-                              await router.invalidate();
-                            } catch (error) {
-                              toast.danger("削除できませんでした", {
-                                description: error instanceof Error ? error.message : String(error),
-                              });
-                            } finally {
-                              close();
-                            }
-                          }}
-                        >
-                          削除する
-                        </Button>
-                      </div>
-                    </>
-                  )}
-                </AlertDialog>
-              </Modal>
-            </DialogTrigger>
+            <DeleteButton
+              title="画像を削除しますか？"
+              target={image.name}
+              size="sm"
+              variant="ghost"
+              onConfirm={async () => {
+                await deleteImage({ data: { name: image.name } });
+                toast.success("画像を削除しました");
+                await router.invalidate();
+              }}
+            />
           </li>
         ))}
       </ul>

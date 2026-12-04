@@ -32,9 +32,3 @@
   color: var(--color-text);
   word-break: break-all;
 }
-
-.dialogActions {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: flex-end;
-}

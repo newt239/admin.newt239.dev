@@ -1,7 +1,13 @@
 .main {
-  max-width: 64rem;
-  padding: 2rem 1.5rem 4rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 88rem;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
   margin: 0 auto;
+
+  @media (width < 48rem) {
+    padding-top: 1.25rem;
+  }
 }
 
 .header {
@@ -16,4 +22,10 @@
 .title {
   margin: 0;
   font-size: 1.5rem;
+}
+
+/* 表が画面幅を超えたときは、ページ全体ではなくこの領域だけを横スクロールさせる */
+.content {
+  min-width: 0;
+  overflow-x: auto;
 }

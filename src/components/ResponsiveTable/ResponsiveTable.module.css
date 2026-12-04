@@ -1,0 +1,41 @@
+/* 狭い画面では表の各行をカード状に縦積みする */
+@media (width < 48rem) {
+  .wrapper {
+    & :global(.ginga-table),
+    & :global(.ginga-table-body),
+    & :global(.ginga-table-row),
+    & :global(.ginga-table-cell) {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+    }
+
+    & :global(.ginga-table) thead {
+      display: none;
+    }
+
+    & :global(.ginga-table-row) {
+      display: grid;
+      gap: 0.375rem;
+      padding: 0.875rem 1rem;
+    }
+
+    & :global(.ginga-table-cell) {
+      padding: 0;
+      border: 0;
+    }
+
+    & :global(.ginga-table-cell):empty {
+      display: none;
+    }
+
+    & :global(.ginga-table-cell):first-child {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    & :global(.ginga-table-cell):last-child {
+      padding-top: 0.25rem;
+    }
+  }
+}
