@@ -66,30 +66,21 @@
   }
 }
 
-.user {
-  display: grid;
-  gap: 0.5rem;
-  justify-items: start;
+.account {
   margin-top: auto;
+  font-weight: 400;
 
   @media (width < 48rem) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-self: flex-end;
     margin-top: 0;
+    font-size: 0.875rem;
   }
 }
 
-.login {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0 0.75rem;
-  color: var(--color-text-muted);
-}
-
 .avatar {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: var(--radius-pill);
 }
