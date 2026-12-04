@@ -1,0 +1,9 @@
+node_modules
+dist
+.tanstack
+.wrangler
+worker-configuration.d.ts
+.dev.vars
+.DS_Store
+*.local
+*.tsbuildinfo

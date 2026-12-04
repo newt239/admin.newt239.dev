@@ -1,0 +1,11 @@
+.main {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
+
+.card {
+  width: min(100%, 22rem);
+  text-align: center;
+}

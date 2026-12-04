@@ -1,0 +1,12 @@
+packages:
+  - "./"
+allowBuilds:
+  esbuild: true
+  workerd: true
+saveExact: true
+minimumReleaseAge: 10080
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - "@pnpm/exe.*"
+runtimeOnFail: download
+verifyDepsBeforeRun: false

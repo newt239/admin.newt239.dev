@@ -1,0 +1,57 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.images {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  margin: 0;
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+
+  & > legend {
+    padding: 0 0.25rem;
+    font-weight: 700;
+  }
+}
+
+.imageRow {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  gap: 1rem;
+  align-items: start;
+}
+
+.thumbnail {
+  width: 8rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.imageFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.imageActions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.body {
+  min-height: 24rem;
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  resize: vertical;
+}

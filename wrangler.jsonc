@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "admin",
+  "compatibility_date": "2026-08-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "routes": [{ "pattern": "admin.newt239.dev", "custom_domain": true }],
+  "services": [{ "binding": "API", "service": "api" }],
+  "vars": {
+    "API_ORIGIN": "https://api.newt239.dev"
+  },
+  "observability": { "enabled": true }
+}
