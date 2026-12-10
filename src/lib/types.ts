@@ -63,3 +63,24 @@ export type ArticleInput = {
 export type Article = ArticleInput & {
   id: number;
 };
+
+export type SlideInput = {
+  title: string;
+  url: string;
+  eventName: string;
+  eventUrl: string | null;
+  date: string;
+  coverImage: string;
+  tags: string[];
+};
+
+export type Slide = SlideInput & {
+  id: number;
+};
+
+export type DocswellSlide = {
+  title: string;
+  url: string;
+  date: string;
+  thumbnail: string;
+};
