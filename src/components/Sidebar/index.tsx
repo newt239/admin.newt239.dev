@@ -2,6 +2,7 @@ import {
   IconArticle,
   IconBriefcase,
   IconPhoto,
+  IconPresentation,
   IconRocket,
   IconTimeline,
   IconUserCircle,
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { icon: IconBriefcase, label: "作品", to: "/works" },
   { icon: IconTimeline, label: "タイムライン", to: "/timeline" },
   { icon: IconArticle, label: "記事", to: "/articles" },
+  { icon: IconPresentation, label: "スライド", to: "/slides" },
   { icon: IconPhoto, label: "画像", to: "/images" },
   { icon: IconRocket, label: "デプロイ", to: "/deploy" },
 ] as const;

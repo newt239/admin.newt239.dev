@@ -15,6 +15,7 @@ import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as DeployRouteImport } from './routes/deploy'
 import { Route as ImagesRouteImport } from './routes/images'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SlidesRouteImport } from './routes/slides'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as WorksIndexRouteImport } from './routes/works/index'
 import { Route as WorksSlugRouteImport } from './routes/works/$slug'
@@ -50,6 +51,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlidesRoute = SlidesRouteImport.update({
+  id: '/slides',
+  path: '/slides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/deploy': typeof DeployRoute
   '/images': typeof ImagesRoute
   '/login': typeof LoginRoute
+  '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works/new': typeof WorksNewRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/deploy': typeof DeployRoute
   '/images': typeof ImagesRoute
   '/login': typeof LoginRoute
+  '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works/new': typeof WorksNewRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/deploy': typeof DeployRoute
   '/images': typeof ImagesRoute
   '/login': typeof LoginRoute
+  '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/works/$slug': typeof WorksSlugRoute
   '/works/new': typeof WorksNewRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/deploy'
     | '/images'
     | '/login'
+    | '/slides'
     | '/timeline'
     | '/works/$slug'
     | '/works/new'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/deploy'
     | '/images'
     | '/login'
+    | '/slides'
     | '/timeline'
     | '/works/$slug'
     | '/works/new'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/deploy'
     | '/images'
     | '/login'
+    | '/slides'
     | '/timeline'
     | '/works/$slug'
     | '/works/new'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   DeployRoute: typeof DeployRoute
   ImagesRoute: typeof ImagesRoute
   LoginRoute: typeof LoginRoute
+  SlidesRoute: typeof SlidesRoute
   TimelineRoute: typeof TimelineRoute
   WorksSlugRoute: typeof WorksSlugRoute
   WorksNewRoute: typeof WorksNewRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/slides': {
+      id: '/slides'
+      path: '/slides'
+      fullPath: '/slides'
+      preLoaderRoute: typeof SlidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timeline': {
       id: '/timeline'
       path: '/timeline'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeployRoute: DeployRoute,
   ImagesRoute: ImagesRoute,
   LoginRoute: LoginRoute,
+  SlidesRoute: SlidesRoute,
   TimelineRoute: TimelineRoute,
   WorksSlugRoute: WorksSlugRoute,
   WorksNewRoute: WorksNewRoute,
