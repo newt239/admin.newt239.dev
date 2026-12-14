@@ -5,9 +5,13 @@ import { callApi } from "#/server/api.ts";
 
 import type { DocswellSlide, Slide } from "#/lib/types.ts";
 
+const fetchSlides = () => callApi("/slides").then((response) => response.json<Slide[]>());
+
+export const listRegisteredSlides = createServerFn().handler(() => fetchSlides());
+
 export const listSlides = createServerFn().handler(async () => {
   const [slides, docswell] = await Promise.all([
-    callApi("/slides").then((response) => response.json<Slide[]>()),
+    fetchSlides(),
     // ドクセルの取得に失敗しても一覧は表示する
     callApi("/docswell/slides")
       .then((response) => response.json<DocswellSlide[]>())
