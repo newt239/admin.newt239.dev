@@ -9,6 +9,7 @@ import { DeleteButton } from "#/components/DeleteButton/index.tsx";
 import { Page } from "#/components/Page/index.tsx";
 import { formatBytes, formatDateTime } from "#/lib/format.ts";
 import { deleteImage, listImages, uploadImage } from "#/server/images.ts";
+import { listRegisteredSlides } from "#/server/slides.ts";
 import { listWorks } from "#/server/works.ts";
 
 import styles from "./images.module.css";
@@ -97,17 +98,26 @@ const ImagesPage = () => {
 export const Route = createFileRoute("/images")({
   component: ImagesPage,
   loader: async () => {
-    const [images, works] = await Promise.all([listImages(), listWorks()]);
-    // API の削除判定と同じく、作品の画像一覧と本文中の /images/ 参照を使用中とみなす
+    const [images, works, slides] = await Promise.all([
+      listImages(),
+      listWorks(),
+      listRegisteredSlides(),
+    ]);
+    // API の削除判定と同じく、作品の画像一覧と本文中の /images/ 参照、スライドのカバー画像を使用中とみなす
     const usage: Record<string, string[]> = {};
     for (const image of images) {
-      const titles = works
-        .filter(
-          (work) =>
-            work.images.some(({ src }) => src === image.name) ||
-            work.body.includes(`/images/${image.name}`),
-        )
-        .map((work) => work.title);
+      const titles = [
+        ...works
+          .filter(
+            (work) =>
+              work.images.some(({ src }) => src === image.name) ||
+              work.body.includes(`/images/${image.name}`),
+          )
+          .map((work) => work.title),
+        ...slides
+          .filter((slide) => slide.coverImage.endsWith(`/images/${image.name}`))
+          .map((slide) => slide.title),
+      ];
       if (titles.length > 0) {
         usage[image.name] = titles;
       }
